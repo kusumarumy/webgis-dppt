@@ -14,18 +14,29 @@ export type DefLayer = {
 
 export const LAYERS: DefLayer[] = [
  {
-  id: 'traseg',
-  nama: 'Trase rencana',
-  sumber: 'traseg',
+  id: 'traseg_awal',
+  nama: 'Rencana Trase Awal',
+  sumber: 'traseg_awal',
   tipe: 'line',
-  warna: '#ffb915',
+  warna: '#FF9800',
   garis: true,
   lebar: 4,
   opasitas: 1,
   bawaan: true,
   grup: 'Rencana Trase'
 },
-
+{
+  id: 'traseg_final',
+  nama: 'Rencana Trase Final',
+  sumber: 'traseg_final',
+  tipe: 'line',
+  warna: '#1565C0',
+  garis: true,
+  lebar: 4,
+  opasitas: 1,
+  bawaan: true,
+  grup: 'Rencana Trase'
+},
 {
   id: 'bidang',
   nama: 'Bidang tanah',
