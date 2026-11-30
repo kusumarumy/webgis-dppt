@@ -4,7 +4,7 @@ import { query } from '@/lib/db';
 
 const LAYER_FILES: Record<string, string> = {
   traseg_awal: 'traseg_awal.geojson',
-  traseg_akhir: 'traseg_final.geojson',
+  traseg_final: 'traseg_final.geojson',
   sawah: 'sawah.geojson',
   hutan: 'hutan.geojson',
   pemukiman: 'pemukiman.geojson',
