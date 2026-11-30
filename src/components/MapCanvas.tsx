@@ -1635,11 +1635,11 @@ el.innerHTML = `
         el.innerHTML = `
           <div class="ph">
             <div class="id">
-              ${escapeHtml(p.nib ?? 'NIB tidak tersedia')}
+              ${escapeHtml(p.NIB ?? 'NIB tidak tersedia')}
             </div>
 
             <div class="nm">
-              ${escapeHtml(p.nama_milik ?? 'Nama pemilik tidak tersedia')}
+              ${escapeHtml(p.NAMA_MILIK ?? 'Nama pemilik tidak tersedia')}
             </div>
 
             <div style="
@@ -1658,27 +1658,27 @@ el.innerHTML = `
 
             <div>
               <span>NIB</span>
-              <b>${escapeHtml(p.nib ?? '—')}</b>
+              <b>${escapeHtml(p.NIB ?? '—')}</b>
             </div>
 
             <div>
               <span>Kelurahan</span>
-              <b>${escapeHtml(p.kelurahan ?? '—')}</b>
+              <b>${escapeHtml(p.KELURAHAN ?? '—')}</b>
             </div>
 
             <div>
               <span>Kecamatan</span>
-              <b>${escapeHtml(p.kecamatan ?? '—')}</b>
+              <b>${escapeHtml(p.KECAMATAN ?? '—')}</b>
             </div>
 
             <div>
               <span>RT / RW</span>
-              <b>${escapeHtml(p.rt_rw ?? '—')}</b>
+              <b>${escapeHtml(p.RT_RW ?? '—')}</b>
             </div>
 
             <div>
               <span>Tipe hak</span>
-              <b>${escapeHtml(p.tipe_hak ?? '—')}</b>
+              <b>${escapeHtml(p.TIPE_HAK ?? '—')}</b>
             </div>
 
             <hr />
@@ -1686,20 +1686,20 @@ el.innerHTML = `
             <h3>Luas bidang</h3>
 
             <div>
-              <span>Luas bidang</span>
-              <b>${formatLuas(p.luas_bidang)} m²</b>
+              <span>Luas tertulis bidang</span>
+              <b>${formatLuas(p.LUASTERTUL)} m²</b>
             </div>
 
             <div>
               <span>Luas terdampak</span>
               <b style="color:#D97706">
-                ${formatLuas(p.luas_terdampak)} m²
+                ${formatLuas(p.L_DAMPAK)} m²
               </b>
             </div>
 
             <div>
               <span>Luas sisa</span>
-              <b>${formatLuas(p.luas_sisa)} m²</b>
+              <b>${formatLuas(p.L_SISA)} m²</b>
             </div>
 
           </div>
@@ -1715,7 +1715,6 @@ el.innerHTML = `
           .addTo(map);
       }
     );
-
 
     // =====================================================
     // BANGUNAN
