@@ -49,6 +49,17 @@ export const LAYERS: DefLayer[] = [
 },
 
 {
+  id: 'bidang_terdampak',
+  nama: 'Bidang Terdampak Trase Final',
+  sumber: 'all_bidang.geojson',
+  tipe: 'fill',
+  warna: '#F9A825',
+  opasitas: 0.50,
+  bawaan: true,
+  grup: 'Bidang Tanah'
+},
+
+{
   id: 'bangunan',
   nama: 'Bangunan',
   sumber: 'bangunan',
