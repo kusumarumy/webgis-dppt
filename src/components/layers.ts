@@ -13,7 +13,7 @@ export type DefLayer = {
 };
 
 export const LAYERS: DefLayer[] = [
- {
+{
   id: 'traseg_awal',
   nama: 'Rencana Trase Awal',
   sumber: 'traseg_awal',
@@ -22,7 +22,7 @@ export const LAYERS: DefLayer[] = [
   garis: true,
   lebar: 4,
   opasitas: 1,
-  bawaan: true,
+  bawaan: false,
   grup: 'Rencana Trase'
 },
 {
@@ -34,7 +34,7 @@ export const LAYERS: DefLayer[] = [
   garis: true,
   lebar: 4,
   opasitas: 1,
-  bawaan: false,
+  bawaan: true,
   grup: 'Rencana Trase'
 },
 {
