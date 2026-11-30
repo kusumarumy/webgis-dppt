@@ -1673,7 +1673,7 @@ el.innerHTML = `
 
             <div>
               <span>RT/RW</span>
-              <b>${escapeHtml(p.rtRw ?? '—')}</b>
+              <b>${escapeHtml(p.RT_RW ?? '—')}</b>
             </div>
 
             <div>
