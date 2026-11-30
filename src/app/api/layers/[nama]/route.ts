@@ -3,7 +3,8 @@ import { auth } from '@/lib/auth';
 import { query } from '@/lib/db';
 
 const LAYER_FILES: Record<string, string> = {
-  traseg: 'traseg.geojson',
+  traseg_awal: 'traseg_awal.geojson',
+  traseg_akhir: 'traseg_final.geojson',
   sawah: 'sawah.geojson',
   hutan: 'hutan.geojson',
   pemukiman: 'pemukiman.geojson',
