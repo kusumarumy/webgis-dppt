@@ -1582,6 +1582,141 @@ el.innerHTML = `
       }
     );
 
+    
+    // =====================================================
+    // HOVER BIDANG TERDAMPAK TRASE FINAL
+    // =====================================================
+    map.on(
+      'mouseenter',
+      'bidang_terdampak',
+      () => {
+        map.getCanvas().style.cursor = 'pointer';
+      }
+    );
+
+    map.on(
+      'mouseleave',
+      'bidang_terdampak',
+      () => {
+        map.getCanvas().style.cursor = '';
+      }
+    );
+
+    // =====================================================
+    // KLIK BIDANG TERDAMPAK TRASE FINAL
+    // =====================================================
+    map.on(
+      'click',
+      'bidang_terdampak',
+      (e) => {
+        const f = e.features?.[0];
+
+        if (!f) return;
+
+        const p = (f.properties ?? {}) as Record<string, any>;
+
+        // Tutup popup sebelumnya
+        popupRef.current?.remove();
+
+        // Format angka luas
+        const formatLuas = (value: any) => {
+          const n = Number(value);
+
+          return Number.isFinite(n)
+            ? n.toLocaleString('id-ID', {
+                maximumFractionDigits: 3
+              })
+            : '—';
+        };
+
+        const el = document.createElement('div');
+        el.className = 'pop';
+
+        el.innerHTML = `
+          <div class="ph">
+            <div class="id">
+              ${escapeHtml(p.nib ?? 'NIB tidak tersedia')}
+            </div>
+
+            <div class="nm">
+              ${escapeHtml(p.nama_milik ?? 'Nama pemilik tidak tersedia')}
+            </div>
+
+            <div style="
+              margin-top:6px;
+              font-size:11px;
+              color:#D97706;
+              font-weight:700;
+            ">
+              BIDANG TERDAMPAK TRASE FINAL
+            </div>
+          </div>
+
+          <div class="pb">
+
+            <h3>Informasi utama</h3>
+
+            <div>
+              <span>NIB</span>
+              <b>${escapeHtml(p.nib ?? '—')}</b>
+            </div>
+
+            <div>
+              <span>Kelurahan</span>
+              <b>${escapeHtml(p.kelurahan ?? '—')}</b>
+            </div>
+
+            <div>
+              <span>Kecamatan</span>
+              <b>${escapeHtml(p.kecamatan ?? '—')}</b>
+            </div>
+
+            <div>
+              <span>RT / RW</span>
+              <b>${escapeHtml(p.rt_rw ?? '—')}</b>
+            </div>
+
+            <div>
+              <span>Tipe hak</span>
+              <b>${escapeHtml(p.tipe_hak ?? '—')}</b>
+            </div>
+
+            <hr />
+
+            <h3>Luas bidang</h3>
+
+            <div>
+              <span>Luas bidang</span>
+              <b>${formatLuas(p.luas_bidang)} m²</b>
+            </div>
+
+            <div>
+              <span>Luas terdampak</span>
+              <b style="color:#D97706">
+                ${formatLuas(p.luas_terdampak)} m²
+              </b>
+            </div>
+
+            <div>
+              <span>Luas sisa</span>
+              <b>${formatLuas(p.luas_sisa)} m²</b>
+            </div>
+
+          </div>
+        `;
+
+        popupRef.current = new maplibregl.Popup({
+          closeButton: true,
+          offset: 12,
+          maxWidth: 'none'
+        })
+          .setLngLat(e.lngLat)
+          .setDOMContent(el)
+          .addTo(map);
+      }
+    );
+
+
     // =====================================================
     // BANGUNAN
     // Klik bangunan membuka popup khusus bangunan.
