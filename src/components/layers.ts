@@ -34,7 +34,7 @@ export const LAYERS: DefLayer[] = [
   garis: true,
   lebar: 4,
   opasitas: 1,
-  bawaan: true,
+  bawaan: false,
   grup: 'Rencana Trase'
 },
 {
