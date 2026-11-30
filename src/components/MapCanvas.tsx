@@ -1672,13 +1672,13 @@ el.innerHTML = `
             </div>
 
             <div>
-              <span>RT / RW</span>
+              <span>RT/RW</span>
               <b>${escapeHtml(p.RT_RW ?? '—')}</b>
             </div>
 
             <div>
               <span>Tipe hak</span>
-              <b>${escapeHtml(p.TIPE_HAK ?? '—')}</b>
+              <b>${escapeHtml(p.TIPEHAK ?? '—')}</b>
             </div>
 
             <hr />
