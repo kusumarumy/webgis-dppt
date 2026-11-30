@@ -39,7 +39,7 @@ export const LAYERS: DefLayer[] = [
 },
 {
   id: 'bidang',
-  nama: 'Bidang tanah',
+  nama: 'Bidang Terdampak Trase Awal',
   sumber: 'bidang',
   tipe: 'fill',
   warna: '#8df2ff',
