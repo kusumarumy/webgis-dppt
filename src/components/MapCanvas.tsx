@@ -29,6 +29,8 @@ class AppScaleControl extends maplibregl.ScaleControl {
 
 const TRASEG_URL =
   'https://raw.githubusercontent.com/kusumarumy/sipetak-bojonegoro/main/data/wgs84/traseg.geojson';
+const BIDANG_TERDAMPAK_URL =
+  'https://raw.githubusercontent.com/kusumarumy/webgis-dppt/main/data/wgs84/all_bidang.geojson';
 
 function safeImageUrl(value: unknown): string | null {
   if (typeof value !== 'string') {
@@ -934,7 +936,9 @@ map.addSource(
     data:
       L.id === 'traseg'
         ? TRASEG_URL
-        : `/api/layers/${L.sumber}`
+        : L.id === 'bidang_terdampak'
+          ? BIDANG_TERDAMPAK_URL
+          : `/api/layers/${L.sumber}`
   }
 );
           const vis =
